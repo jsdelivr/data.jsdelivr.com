@@ -3,6 +3,9 @@ import cluster from 'cluster';
 import config from 'config';
 import { onExit } from 'signal-exit';
 
+// Validate trusted proxy settings before starting cluster workers.
+import './lib/client-ip.js';
+
 const serverConfig = config.get('server');
 
 async function listen () {

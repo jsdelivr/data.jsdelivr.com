@@ -42,7 +42,9 @@ Most IDEs have plugins integrating the used linter (eslint), including support f
 module.exports = {
     server: {
         port: 'SERVER_PORT', // defaults to 4454
-        debugToken: 'SERVER_DEBUG_TOKEN' // The debug endpoint will be available at /debug/SERVER_DEBUG_TOKEN
+        debugToken: 'SERVER_DEBUG_TOKEN', // The debug endpoint will be available at /debug/SERVER_DEBUG_TOKEN
+        trustedProxies: 'SERVER_TRUSTED_PROXIES', // JSON array of trusted proxy addresses or CIDR ranges
+        fastlySharedSecret: 'SERVER_FASTLY_SHARED_SECRET', // Enables the authenticated Fastly-Client-IP override
     },
     db: {
         connection: {
@@ -68,3 +70,7 @@ module.exports = {
 ```
 
 Additionally, `ELASTIC_APM_SERVER_URL`, `ELASTIC_APM_SECRET_TOKEN`, `ELASTIC_SEARCH_URL` (including user + pass), and `NODE_ENV=production` should be set.
+
+Loopback and link-local proxy addresses are trusted by default. When relying on `X-Forwarded-For`, configure the addresses or CIDR ranges of trusted proxy hops outside those defaults.
+
+Before enabling the Fastly override, configure Fastly to overwrite `Fastly-Client-IP` with the visitor address at the first edge and to overwrite `Fastly-Shared-Secret` with the configured secret on origin requests. Use a comma-free secret.

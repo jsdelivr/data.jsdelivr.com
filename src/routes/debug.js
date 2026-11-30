@@ -3,6 +3,7 @@ import childProcess from 'child_process';
 import relativeDayUtc from 'relative-day-utc';
 import Bluebird from 'bluebird';
 import config from 'config';
+import _ from 'lodash';
 import pkg from '../../package.json' with { type: 'json' };
 
 const version = pkg.version;
@@ -39,7 +40,7 @@ export const status = async (ctx) => {
 	return Bluebird.delay(delay).then(() => {
 		ctx.set('Cache-Control', `public, max-age=${Number(ctx.params.maxAge) || 0}`);
 		ctx.status = status;
-		ctx.body = ctx.headers;
+		ctx.body = _.omit(ctx.headers, 'fastly-shared-secret');
 
 		if (ctx.params.maxAge === 'none') {
 			ctx.remove('Cache-Control');
