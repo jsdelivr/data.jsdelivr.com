@@ -7,6 +7,8 @@ module.exports = {
 		port: 4454,
 		processes: 1,
 		debugToken: '',
+		trustedProxies: [],
+		fastlySharedSecret: '',
 		userAgent: `data.jsdelivr.com/${version} (https://github.com/jsdelivr/data.jsdelivr.com)`,
 		headers: {
 			'Access-Control-Allow-Origin': '*',

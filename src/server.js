@@ -15,6 +15,7 @@ import koaETag from '@koa/etag';
 import koaJson from 'koa-json';
 import Router from '@koa/router';
 import statuses from 'statuses';
+import getIpFromRequest from './lib/client-ip.js';
 import apiCatalogHandler from './routes/api-catalog.js';
 import debugHandler, { status as debugStatusHandler } from './routes/debug.js';
 import heartbeatHandler from './routes/heartbeat.js';
@@ -41,7 +42,14 @@ let router = new Router({ strict: true, sensitive: true });
 server.name = serverConfig.name;
 server.keys = serverConfig.keys;
 server.silent = server.env === 'production';
-server.proxy = true;
+
+/**
+ * Resolve the client address before the APM middleware reads it.
+ */
+server.use((ctx, next) => {
+	ctx.request.ip = getIpFromRequest(ctx.req);
+	return next();
+});
 
 /**
  * Set default headers.
