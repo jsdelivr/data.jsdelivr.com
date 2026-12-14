@@ -51,7 +51,7 @@ class BaseRequest {
 			.withQueryValues(newQuery)
 			.toLink([{ rel: 'successor-version' }]);
 
-		this.ctx.set('Deprecation', date.toUTCString());
+		this.ctx.set('Deprecation', `@${Math.floor(date.getTime() / 1000)}`);
 		this.ctx.append('Link', `<${this.ctx.getDocsLink(newRoute.getName(this.params))}>; rel="deprecation", ${newVersionLink}`);
 
 		return this;
