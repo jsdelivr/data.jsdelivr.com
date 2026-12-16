@@ -147,6 +147,30 @@ server.use((ctx, next) => {
 });
 
 /**
+ * Security contact.
+ */
+server.use((ctx, next) => {
+	if (ctx.method !== 'GET' && ctx.method !== 'HEAD') {
+		return next();
+	}
+
+	if (ctx.path === '/security.txt') {
+		ctx.status = 301;
+		return ctx.redirect('/.well-known/security.txt');
+	}
+
+	if (ctx.path !== '/.well-known/security.txt') {
+		return next();
+	}
+
+	let expires = new Date(Date.now() + 180 * 24 * 60 * 60 * 1000);
+
+	ctx.type = 'text/plain';
+	ctx.body = `Contact: mailto:d@jsdelivr.com\nExpires: ${expires.toISOString()}\n`;
+	ctx.set('Cache-Control', 'public, max-age=3600');
+});
+
+/**
  * Pretty-print JSON.
  */
 server.use(koaJson({ spaces: '\t' }));
